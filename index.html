@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة متابعة البرامج المجدولة - الأسبوع 53</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .title-group h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+    }
+    .title-group p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .icon-slot {
+      display: inline-block;
+      min-width: 18px;
+      min-height: 18px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: center;
+    }
+    th {
+      background: #f9fafb;
+      font-weight: 700;
+    }
+    td.day-cell {
+      text-align: right;
+      font-weight: 600;
+    }
+    input[type="number"] {
+      width: 78px;
+      padding: 6px 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+    textarea {
+      width: 100%;
+      min-height: 250px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fafafa;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    @media print {
+      .actions, .toast { display: none !important; }
+      body { background: #fff; }
+      .icon-slot { border-color: #9ca3af; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1><span class="icon-slot" aria-label="أيقونة"></span> منصة متابعة البرامج المجدولة — الأسبوع 53</h1>
+        <p>تقرير وردية الصباح - المساء | التاريخ: 24-12-2026 م</p>
+      </div>
+      <div class="actions">
+        <button class="primary" onclick="copyReport()"><span class="icon-slot" aria-label="أيقونة"></span> نسخ التقرير لواتساب</button>
+        <button onclick="shareWhatsApp()"><span class="icon-slot" aria-label="أيقونة"></span> مشاركة واتساب</button>
+        <button onclick="window.print()"><span class="icon-slot" aria-label="أيقونة"></span> طباعة</button>
+        <button onclick="resetData()"><span class="icon-slot" aria-label="أيقونة"></span> استعادة الافتراضي</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-top"><span class="icon-slot" aria-label="أيقونة"></span> إجمالي البرامج</div>
+        <div class="kpi-val" id="kpiTotal">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><span class="icon-slot" aria-label="أيقونة"></span> المتبقي من الدراسة</div>
+        <div class="kpi-val" id="kpiStudy">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><span class="icon-slot" aria-label="أيقونة"></span> المتبقي من الاعتمادات</div>
+        <div class="kpi-val" id="kpiApproval">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top"><span class="icon-slot" aria-label="أيقونة"></span> المتبقي من التنسيق</div>
+        <div class="kpi-val" id="kpiCoord">0</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>اليوم</th>
+              <th>إجمالي البرامج</th>
+              <th>المتبقي من الدراسة</th>
+              <th>المتبقي من الاعتمادات</th>
+              <th>المتبقي من التنسيق</th>
+            </tr>
+          </thead>
+          <tbody id="rowsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 10px;font-size:1.05rem;"><span class="icon-slot" aria-label="أيقونة"></span> نص التقرير الجاهز لواتساب</h2>
+      <textarea id="reportText" readonly></textarea>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">تم النسخ</div>
+
+  <script>
+    const STORAGE_KEY = "week53_tracker_v2";
+    const DEFAULT_DATA = [
+      { day: "الأحد", total: 33, study: 0, approval: 0, coord: 0 },
+      { day: "الاثنين", total: 30, study: 0, approval: 0, coord: 0 },
+      { day: "الثلاثاء", total: 31, study: 0, approval: 0, coord: 0 },
+      { day: "الأربعاء", total: 30, study: 0, approval: 0, coord: 0 },
+      { day: " الخميس", total: 23, study: 0, approval: 0, coord: 0 },
+      { day: "الجمعة", total: 4, study: 0, approval: 0, coord: 0 },
+      { day: "السبت", total: 6, study: 0, approval: 0, coord: 0 }
+    ];
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    let data = loadData();
+
+    function renderTable() {
+      const tbody = document.getElementById("rowsBody");
+      tbody.innerHTML = "";
+      data.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="day-cell"><span class="icon-slot" aria-label="أيقونة"></span> ${row.day.trim()}</td>
+          <td><input type="number" min="0" value="${row.total}" onchange="updateField(${idx}, 'total', this.value)" /></td>
+          <td><input type="number" min="0" value="${row.study}" onchange="updateField(${idx}, 'study', this.value)" /></td>
+          <td><input type="number" min="0" value="${row.approval}" onchange="updateField(${idx}, 'approval', this.value)" /></td>
+          <td><input type="number" min="0" value="${row.coord}" onchange="updateField(${idx}, 'coord', this.value)" /></td>
+        `;
+        tbody.appendChild(tr);
+      });
+      refreshSummary();
+    }
+
+    function updateField(idx, key, val) {
+      data[idx][key] = Math.max(0, parseInt(val || "0", 10));
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+      refreshSummary();
+    }
+
+    function refreshSummary() {
+      const sum = (k) => data.reduce((acc, r) => acc + (Number(r[k]) || 0), 0);
+      const total = sum("total");
+      const study = sum("study");
+      const approval = sum("approval");
+      const coord = sum("coord");
+
+      document.getElementById("kpiTotal").textContent = total;
+      document.getElementById("kpiStudy").textContent = study;
+      document.getElementById("kpiApproval").textContent = approval;
+      document.getElementById("kpiCoord").textContent = coord;
+
+      const lines = [
+        "الأسبوع 53",
+        "تقرير وردية الصباح - المساء",
+        "التاريخ 24-12-2026 م",
+        "———————————————",
+        `إجمالي البرامج: ${total}`,
+        `المتبقي من الدراسة: ${study}`,
+        `المتبقي من الاعتمادات: ${approval}`,
+        `المتبقي من التنسيق: ${coord}`,
+        "———————————————"
+      ];
+
+      data.forEach((r) => {
+        lines.push(`  إجمالي برامج يوم ${r.day.trim()} : ${r.total}`);
+        lines.push(`  المتبقي من دراسة البرامج يوم ${r.day.trim()} : ${r.study}`);
+        lines.push(`  المتبقي من اعتمادات البرامج يوم ${r.day.trim()} : ${r.approval}`);
+        lines.push(`  المتبقي من التنسيق يوم ${r.day.trim()} : ${r.coord}`);
+        lines.push("———————————————");
+      });
+
+      document.getElementById("reportText").value = lines.join("\n");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function copyReport() {
+      const txt = document.getElementById("reportText").value;
+      navigator.clipboard?.writeText(txt).then(() => showToast("تم نسخ التقرير")).catch(() => {
+        const ta = document.getElementById("reportText");
+        ta.select();
+        document.execCommand("copy");
+        showToast("تم نسخ التقرير");
+      });
+    }
+
+    function shareWhatsApp() {
+      const txt = encodeURIComponent(document.getElementById("reportText").value);
+      window.open(`https://wa.me/?text=${txt}`, "_blank", "noopener,noreferrer");
+    }
+
+    function resetData() {
+      data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      renderTable();
+      showToast("تمت استعادة البيانات الافتراضية");
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>
