@@ -187,4 +187,154 @@
       min-height: 36px;
       line-height: 36px;
     }
-    
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--se-navy);
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      table-layout: fixed;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 4px;
+      text-align: center;
+      word-break: break-word;
+    }
+    th {
+      background: var(--se-blue);
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    th:first-child { border-radius: 0 8px 0 0; width: 17%; }
+    th:last-child { border-radius: 8px 0 0 0; }
+    tbody tr:nth-child(even) { background: #f8fbfe; }
+    td.day-cell {
+      text-align: right;
+      font-weight: 700;
+      color: var(--se-navy);
+      padding-right: 8px;
+      white-space: nowrap;
+    }
+    td input[type="number"] {
+      width: 100%;
+      max-width: 76px;
+      padding: 5px 4px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--se-navy);
+      background: var(--bg-white);
+    }
+    tfoot td {
+      background: var(--surface-soft);
+      color: var(--se-navy);
+      font-weight: 800;
+      border-bottom: none;
+      border-top: 2px solid var(--se-teal);
+      white-space: nowrap;
+    }
+    tfoot td:first-child {
+      text-align: right;
+      padding-right: 8px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 320px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #f8fbfe;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+    .print-meta {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--se-navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+    .exporting .actions,
+    .exporting #reportSection,
+    .exporting .meta-controls {
+      display: none !important;
+    }
+    .exporting .print-meta { display: block !important; }
+    .exporting .table-wrap { overflow: visible !important; }
+    .exporting table { min-width: 100% !important; }
+    .exporting td input[type="number"] {
+      border: none;
+      background: transparent;
+      max-width: none;
+      padding: 0;
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .actions, .toast, #reportSection, .meta-controls { display: none !important; }
+      .print-meta { display: block; }
+      .capture-area { border: none; box-shadow: none; padding: 0; }
+      .table-wrap { overflow: visible !important; }
+      table { min-width: 100% !important; }
+      td input[type="number"] { border: none; background: transparent; max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="brand-bar"></div>
+  <div class="container">
+    <div class="actions">
+      <button class="primary" onclick="exportReportImage(true)">مشاركة التقرير كصورة</button>
+      <button class="teal" onclick="exportReportImage(false)">حفظ صورة PNG</button>
+      <button onclick="exportPDF()">تصدير PDF</button>
+      <button onclick="copyReport()">نسخ النص لواتساب</button>
+      <button onclick="shareWhatsApp()">مشاركة نص واتساب</button>
+      <button onclick="resetData()">تفريغ الحقول</button>
+    </div>
+
+    <div class="capture-area" id="reportCaptureArea">
+      <header>
+        <div class="brand-identity">
+          <div class="logo-box">
+            <img
+              id="companyLogo"
+              src="logo.jpg"
+              alt="السعودية للطاقة"
+              onerror="this.style.display='none'; document.
