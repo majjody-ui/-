@@ -23,7 +23,7 @@
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.5;
       background: var(--bg-white);
       min-height: 100vh;
     }
@@ -33,43 +33,43 @@
     }
     .container {
       max-width: 1100px;
-      margin: 22px auto 40px;
-      padding: 0 16px;
+      margin: 16px auto 36px;
+      padding: 0 12px;
     }
     .capture-area {
       background: var(--bg-white);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+      border-radius: 16px;
+      padding: 18px;
       box-shadow: 0 8px 24px rgba(0, 86, 179, 0.06);
     }
     header {
       background: var(--bg-white);
       border-bottom: 3px solid var(--se-blue);
-      padding-bottom: 18px;
-      margin-bottom: 20px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
     }
     .brand-identity {
       display: flex;
       align-items: center;
-      gap: 16px;
-      flex: 1 1 460px;
+      gap: 12px;
+      flex: 1 1 360px;
     }
     .logo-box {
-      width: 128px;
-      height: 76px;
+      width: 112px;
+      height: 68px;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--bg-white);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      padding: 5px;
       flex-shrink: 0;
     }
     .logo-box img {
@@ -79,14 +79,14 @@
     }
     .title-group h1 {
       margin: 0 0 8px;
-      font-size: 1.38rem;
+      font-size: 1.25rem;
       color: var(--se-navy);
     }
     .meta-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .meta-field {
       display: inline-flex;
@@ -95,10 +95,10 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 5px 10px;
-      font-size: 0.88rem;
+      padding: 5px 9px;
+      font-size: 0.85rem;
       color: var(--se-navy);
-      font-weight: 600;
+      font-weight: 700;
     }
     .meta-field input,
     .meta-field select {
@@ -106,73 +106,66 @@
       background: var(--bg-white);
       color: var(--se-navy);
       border-radius: 6px;
-      padding: 4px 8px;
+      padding: 4px 6px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
     }
     .meta-field input[type="number"] {
-      width: 70px;
+      width: 64px;
       text-align: center;
     }
     .meta-field input[type="date"] {
-      min-width: 142px;
-    }
-    .meta-field input:focus,
-    .meta-field select:focus {
-      outline: 2px solid var(--se-cyan);
-      border-color: var(--se-cyan);
+      min-width: 132px;
     }
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     button {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--se-navy);
-      padding: 9px 14px;
+      padding: 8px 12px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-    button:hover {
-      background: #e3effa;
     }
     button.primary {
       background: linear-gradient(90deg, var(--se-blue), var(--se-cyan));
       border-color: var(--se-blue);
       color: #fff;
     }
-    button.primary:hover {
-      filter: brightness(0.95);
-    }
     button.teal {
       background: var(--se-teal);
       border-color: var(--se-teal);
       color: #fff;
     }
-    button.teal:hover {
-      filter: brightness(0.94);
-    }
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
     .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
       border-top: 4px solid var(--se-blue);
-      border-radius: 14px;
-      padding: 16px 18px;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      min-width: 0;
     }
     .kpi.highlight {
       border-top-color: var(--se-teal);
@@ -180,274 +173,18 @@
     }
     .kpi-top {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .kpi-val {
-      font-size: 1.9rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: var(--se-navy);
-      min-height: 44px;
+      min-height: 36px;
+      line-height: 36px;
     }
-    .card {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
-    }
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-      color: var(--se-navy);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.94rem;
-    }
-    th, td {
-      border-bottom: 1px solid var(--border);
-      padding: 10px 8px;
-      text-align: center;
-    }
-    th {
-      background: var(--se-blue);
-      color: #fff;
-      font-weight: 700;
-    }
-    th:first-child { border-radius: 0 8px 0 0; }
-    th:last-child { border-radius: 8px 0 0 0; }
-    tbody tr:nth-child(even) {
-      background: #f8fbfe;
-    }
-    td.day-cell {
-      text-align: right;
-      font-weight: 700;
-      color: var(--se-navy);
-      padding-right: 14px;
-    }
-    td input[type="number"] {
-      width: 86px;
-      padding: 6px 8px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      text-align: center;
-      font-size: 0.93rem;
-      font-weight: 700;
-      color: var(--se-navy);
-      background: var(--bg-white);
-    }
-    td input[type="number"]:focus {
-      outline: none;
-      border-color: var(--se-cyan);
-      box-shadow: 0 0 0 3px rgba(0, 159, 223, 0.16);
-    }
-    tfoot td {
-      background: var(--surface-soft);
-      color: var(--se-navy);
-      font-weight: 800;
-      border-bottom: none;
-      border-top: 2px solid var(--se-teal);
-    }
-    textarea {
-      width: 100%;
-      min-height: 360px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      background: #f8fbfe;
-      color: var(--text);
-      white-space: pre-wrap;
-    }
-    .print-meta {
-      display: none;
-      margin-top: 6px;
-      font-size: 0.95rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      background: var(--se-navy);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 999;
-    }
-    .toast.show { opacity: 1; }
-    .exporting .actions,
-    .exporting #reportSection,
-    .exporting .meta-controls {
-      display: none !important;
-    }
-    .exporting .print-meta {
-      display: block !important;
-    }
-    .exporting td input[type="number"] {
-      border: none;
-      background: transparent;
-      width: auto;
-      padding: 0;
-    }
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 12mm;
-      }
-      body {
-        background: #fff !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .actions, .toast, #reportSection, .meta-controls {
-        display: none !important;
-      }
-      .print-meta {
-        display: block;
-      }
-      .capture-area {
-        border: none;
-        box-shadow: none;
-        padding: 0;
-      }
-      td input[type="number"] {
-        border: none;
-        background: transparent;
-        width: auto;
-        padding: 0;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="brand-bar"></div>
-  <div class="container">
-    <div class="actions">
-      <button class="primary" onclick="exportReportImage(true)"><span class="icon-slot" aria-label="أيقونة"></span> مشاركة التقرير كصورة</button>
-      <button class="teal" onclick="exportReportImage(false)"><span class="icon-slot" aria-label="أيقونة"></span> حفظ صورة PNG</button>
-      <button onclick="exportPDF()"><span class="icon-slot" aria-label="أيقونة"></span> تصدير PDF</button>
-      <button onclick="copyReport()"><span class="icon-slot" aria-label="أيقونة"></span> نسخ النص لواتساب</button>
-      <button onclick="shareWhatsApp()"><span class="icon-slot" aria-label="أيقونة"></span> مشاركة نص واتساب</button>
-      <button onclick="resetData()"><span class="icon-slot" aria-label="أيقونة"></span> تفريغ الحقول</button>
-    </div>
-
-    <div class="capture-area" id="reportCaptureArea">
-      <header>
-        <div class="brand-identity">
-          <div class="logo-box">
-            <img
-              id="companyLogo"
-              src="logo.jpg"
-              alt="السعودية للطاقة"
-              onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
-            />
-            <div id="logoFallback" style="display:none;flex-direction:column;align-items:center;line-height:1.2;color:#0056b3;font-weight:800;">
-              <span style="font-size:1.25rem;">se</span>
-              <span style="font-size:0.72rem;">السعودية للطاقة</span>
-            </div>
-          </div>
-          <div class="title-group">
-            <h1>منصة متابعة البرامج المجدولة</h1>
-            <div class="meta-controls">
-              <label class="meta-field">
-                <span>الأسبوع:</span>
-                <input type="number" id="weekInput" min="1" max="54" value="1" oninput="updateMeta()" />
-              </label>
-              <label class="meta-field">
-                <span>الوردية:</span>
-                <select id="shiftSelect" onchange="updateMeta()">
-                  <option value="صباح">صباح</option>
-                  <option value="مساء" selected>مساء</option>
-                </select>
-              </label>
-              <label class="meta-field">
-                <span>التاريخ:</span>
-                <input type="date" id="dateInput" value="2026-12-28" onchange="updateMeta()" />
-              </label>
-            </div>
-            <p class="print-meta" id="printMetaText"></p>
-          </div>
-        </div>
-      </header>
-
-      <section class="kpis">
-        <div class="kpi highlight">
-          <div class="kpi-top">إجمالي البرامج</div>
-          <div class="kpi-val" id="kpiTotal"></div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-top">المتبقي من الدراسة</div>
-          <div class="kpi-val" id="kpiStudy"></div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-top">المتبقي من الاعتمادات</div>
-          <div class="kpi-val" id="kpiApproval"></div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-top">المتبقي من التنسيق</div>
-          <div class="kpi-val" id="kpiCoord"></div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>تفاصيل البرامج اليومية</h2>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>اليوم</th>
-                <th>إجمالي البرامج</th>
-                <th>المتبقي للدراسة</th>
-                <th>المتبقي للاعتماد</th>
-                <th>المتبقي للتنسيق</th>
-              </tr>
-            </thead>
-            <tbody id="rowsBody"></tbody>
-            <tfoot>
-              <tr>
-                <td style="text-align:right;padding-right:16px;">الإجمالي الكلي</td>
-                <td id="footTotal"></td>
-                <td id="footStudy"></td>
-                <td id="footApproval"></td>
-                <td id="footCoord"></td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </section>
-
-      <section class="card" id="reportSection">
-        <h2>نص التقرير الجاهز لواتساب</h2>
-        <textarea id="reportText" readonly></textarea>
-      </section>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">تم النسخ</div>
-
-  <script>
-    const STORAGE_KEY = "week_tracker_data_v6";
-    const META_KEY = "week_tracker_meta_v6";
-    const DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-
-    function createEmptyData() {
-      return DAYS.map((day) => ({ day, total: "", study: "", approval: "", coord: "" }));
-    }
-
-    const DEFAULT_META = { week: 1, shift: "مساء", date: "2026-12-28" };
-
-    function loadData() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(
+    
